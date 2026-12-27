@@ -99,6 +99,17 @@ h3{font-size:16px;margin:0 0 4px}
 .prog-row,.prog-head{display:grid;grid-template-columns:14px 1.2fr 1.4fr 44px 90px 80px 50px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .prog-head{border-bottom:0;padding:0 0 4px}
 @media (max-width:860px){.prog-row,.prog-head{grid-template-columns:12px 1fr 60px 40px}.prog-row>span:nth-child(n+5),.prog-head>span:nth-child(n+5){display:none}}
+.dia{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:12px;align-items:start}
+.dia svg{width:100%;height:auto;display:block;max-height:440px}
+.dia .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dia .lead{stroke:var(--ink2);stroke-width:1.3}
+.dia .pin circle{fill:var(--panel);stroke:var(--ink3);stroke-width:1.4}
+.dia .pin circle.tip,.dia .pin.cur circle.tip,.dia .pin.ok circle.tip{fill:var(--ink);stroke:none}
+.dia .pin text{font:600 13px var(--font);fill:var(--ink2);text-anchor:middle;dominant-baseline:central}
+.dia .pin.cur circle{fill:var(--ink);stroke:var(--ink)} .dia .pin.cur text{fill:var(--bg)}
+.dia .pin.ok circle{fill:var(--good);stroke:var(--good)} .dia .pin.ok text{fill:#fff}
+.dia ol{margin:0;padding:0;list-style:none} .dia li{padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px} .dia li b{display:inline-block;width:26px;color:var(--ink3)}
+@media (max-width:860px){.dia{grid-template-columns:1fr;gap:12px}}
 .reslink{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
 .reslink:hover{color:var(--accent)}
 .reslink span{color:var(--ink3)}
@@ -2226,7 +2237,7 @@ id:"bio", name:"Biology", code:"0610", color:"#3f8f5a", tiers:true, defTier:"ext
 papers:[
  ["Paper 1 (Core) / Paper 2 (Extended)","Multiple choice, 40 questions, 45 min, 40 marks, 30%"],
  ["Paper 3 (Core) / Paper 4 (Extended)","Short-answer and structured, 1 h 15 min, 80 marks, 50%"],
- ["Paper 5 / Paper 6","Practical test or Alternative to Practical, 1 h, 40 marks, 20%"]
+ ["Paper 5 / Paper 6","Practical test or Alternative to Practical, 1 h 15 min / 1 h, 40 marks, 20%"]
 ],
 tips:["Use CIE wording: 'net movement', 'partially permeable', 'denatured', 'kinetic energy'.","For graphs: describe trend, quote numbers with units, then explain.","Alternative to Practical: name the variable you change, measure and keep the same."],
 topics:[
@@ -2363,6 +2374,8 @@ id:"math", name:"Maths", code:"0580", color:"#b5651d", tiers:true, defTier:"core
 papers:[
  ["Paper 1 (Core) – Non-calculator","1 h 30 min, 80 marks, 50%"],
  ["Paper 3 (Core) – Calculator","1 h 30 min, 80 marks, 50%"],
+ ["Paper 2 (Extended) – Non-calculator","2 h, 50%"],
+ ["Paper 4 (Extended) – Calculator","2 h, 50%"],
  ["Core grades","C to G (C is the top grade on Core)"]
 ],
 tips:["Show every step: method marks are given even if the answer is wrong.","Write answers to 3 significant figures unless told otherwise (angles to 1 d.p.).","Use π button or 3.142 on the calculator paper."],
@@ -2540,8 +2553,8 @@ SUBJ({
 id:"his", name:"History", code:"0470", color:"#8a4b3c", tiers:false,
 papers:[
  ["Paper 1 – Structured questions","2 h, Core content + depth study, 40%. Each question: (a) describe, (b) explain, (c) 'how far / how important' judgement. Marks usually 4 / 6 / 10 (from past papers – check with your teacher)."],
- ["Paper 2 – Source-based","2 h, on the prescribed topic, 33%. June 2027 topic: How secure was the USSR's control over Eastern Europe, 1948–c.1989?"],
- ["Component 3 (Coursework) or Paper 4 (Alternative to Coursework)","27%. Ask your teacher which route your school uses."]
+ ["Paper 2 – Source-based","1 h 45 min, on the prescribed topic, 40 marks, 30%. June 2027 topic: How secure was the USSR's control over Eastern Europe, 1948–c.1989?"],
+ ["Component 3 (Coursework) or Paper 4 (Alternative to Coursework)","40 marks, 30%. Paper 4 is 1 h. Ask your teacher which route your school uses."]
 ],
 tips:["(c) questions: argue both sides with specific evidence, then a clear judgement with a reason.","Source questions: use content + provenance (who, when, why made) + own knowledge.","Always use dates, names and numbers. 'In 1923 the French occupied the Ruhr' beats 'there were problems'."],
 topics:[
@@ -2611,8 +2624,8 @@ SUBJ({
 id:"bus", name:"Business", code:"0264", color:"#6b5b95", tiers:false,
 papers:[
  ["Syllabus change","From 2027 it's Business 0264, replacing Business Studies 0450. Practise with 0264 specimen papers."],
- ["Paper 1","Short-answer and data response (structure updated for 0264 – check the specimen paper)"],
- ["Paper 2","Case study – apply everything to the business in the case"]
+ ["Paper 1","1 h 30 min. Short-answer and data response (structure updated for 0264 – check the specimen paper)"],
+ ["Paper 2","1 h 30 min. Case study – apply everything to the business in the case"]
 ],
 tips:["Always apply: use the business's name, product and numbers from the case.","'Analyse' = chain of reasoning (this leads to... which means...). 'Evaluate' = weigh up and give a justified decision.","Show working on every calculation and include units (£, %, units)."],
 formulas:[
@@ -2707,8 +2720,8 @@ exam:[["Write a story that begins: 'Nobody noticed when the lights went out.'",4
 SUBJ({
 id:"spa", name:"Spanish", code:"0530", color:"#c0392b", tiers:false,
 papers:[
- ["Paper 1 – Listening","25%"],["Paper 2 – Reading","25%"],["Paper 3 – Speaking","25%"],["Paper 4 – Writing","25%"],
- ["Note","Exact 2027 durations and task types: check with your teacher's papers."]
+ ["Paper 1 – Listening","50 min, 25%"],["Paper 2 – Reading","1 h, 25%"],["Paper 3 – Speaking","25%"],["Paper 4 – Writing","1 h, 25%"],
+ ["Note","Exact 2027 task types: check with your teacher's papers."]
 ],
 tips:["In writing, use at least three tenses: present, past (preterite/imperfect) and future.","Add opinions with reasons: 'Me encanta... porque...'.","Learn connectives: además, sin embargo, por eso, aunque, también."],
 topics:[
@@ -3649,9 +3662,12 @@ function planName(code){return code.split("+").map(c=>subj(c)?subj(c).name:c).jo
 function topicsOf(s){return s.topics.filter(t=>!(t.ext&&isCore(s)))}
 function notesOf(s,t){return t.notes.filter(n=>!(isCore(s)&&n.startsWith("EXT:")))}
 function checksOf(s,t){return (t.check||[]).filter(n=>!(isCore(s)&&n.startsWith("EXT:")))}
-function cardsOf(s,t){const out=[];(t.cards||[]).forEach((c,i)=>{if(isCore(s)&&(c[2]||t.ext))return;out.push({id:s.id+"."+t.id+"."+i,q:c[0],a:c[1],ext:c[2]||t.ext,s:s.id,t:t.id})});return out}
+function cardsOf(s,t){const out=[],at={};(t.cards||[]).forEach((c,i)=>{if(isCore(s)&&(c[2]||t.ext))return;const id=s.id+"."+t.id+"."+i;
+  /* a question that appears twice is shown once; keep the copy that already has progress */
+  if(c[0] in at){const o=out[at[c[0]]];if(!cs(o.id).seen&&cs(id).seen){o.id=id;o.a=c[1]}return}at[c[0]]=out.length;
+  out.push({id:s.id+"."+t.id+"."+i,q:c[0],a:c[1],ext:c[2]||t.ext,s:s.id,t:t.id})});return out}
 function allCards(s){return topicsOf(s).flatMap(t=>cardsOf(s,t))}
-function quizOf(s,t){return (t.quiz||[]).filter(q=>!(isCore(s)&&(q[4]||t.ext))).map(q=>({q:q[0],opts:q[1],ans:q[2],ex:q[3],t:t.id,s:s.id}))}
+function quizOf(s,t){return (t.quiz||[]).filter((q,i,a)=>a.findIndex(x=>x[0]===q[0])===i).filter(q=>!(isCore(s)&&(q[4]||t.ext))).map(q=>({q:q[0],opts:q[1],ans:q[2],ex:q[3],t:t.id,s:s.id}))}
 function deckCards(){return S.decks.flatMap((d,di)=>d.text.split("\n").map(l=>l.split("|")).filter(p=>p.length>=2&&p[0].trim()&&p[1].trim()).map((p,i)=>({id:"my."+di+"."+i,q:p[0].trim(),a:p.slice(1).join("|").trim(),s:"my",t:"deck"+di,deck:d.name})))}
 
 /* card scheduling */
@@ -3669,9 +3685,16 @@ function pickTopicForSession(s){const ts=topicsOf(s);const weak=weakTopics(s);if
 
 /* ---------- routing ---------- */
 let SESSION=null;
-let ROUTE=(location.hash||"").startsWith("#/")?location.hash:"#/home";const STACK=[];
-function go(h){if(h!==ROUTE){STACK.push(ROUTE);if(STACK.length>50)STACK.shift()}ROUTE=h;render()}
-function goBack(){ROUTE=STACK.pop()||"#/home";render()}
+let ROUTE=(location.hash||"").startsWith("#/")?location.hash:"#/home";if("scrollRestoration" in history)history.scrollRestoration="manual";
+/* every page has its own address, so Back, Forward, reload and bookmarks work */
+let DEPTH=(history.state&&history.state.n)||0;
+function setUrl(h,add){try{if(add){history.replaceState({n:DEPTH,y:window.scrollY},"");history.pushState({n:++DEPTH},"",h)}else history.replaceState({n:DEPTH},"",h)}catch(e){}}
+function go(h){if(h!==ROUTE)setUrl(h,true);ROUTE=h;render()}
+function goBack(){if(DEPTH>0)history.back();else go("#/home")}
+window.addEventListener("popstate",e=>{DEPTH=(e.state&&e.state.n)||0;ROUTE=location.hash.startsWith("#/")?location.hash:"#/home";render();window.scrollTo(0,(e.state&&e.state.y)||0)});
+/* a session or mock test in progress survives a reload */
+function keep(k,v){try{if(v)sessionStorage.setItem("igcse-"+k,JSON.stringify(v));else sessionStorage.removeItem("igcse-"+k)}catch(e){}}
+function kept(k){try{return JSON.parse(sessionStorage.getItem("igcse-"+k))}catch(e){return null}}
 function parse(){const h=ROUTE.replace(/^#\/?/,"");const [path,qs]=h.split("?");const p=path.split("/").filter(Boolean);const q={};(qs||"").split("&").filter(Boolean).forEach(kv=>{const [k,v]=kv.split("=");q[k]=decodeURIComponent(v||"")});return {p,q}}
 
 /* ---------- shell ---------- */
@@ -3695,7 +3718,7 @@ function topBar(title,extra=""){return `<div class="top"><button class="iconbtn 
 
 function render(){
   applyTheme();
-  if(needsSetup()&&!ROUTE.startsWith("#/setup"))ROUTE="#/setup";
+  if(needsSetup()&&!ROUTE.startsWith("#/setup")){ROUTE="#/setup";setUrl(ROUTE)}
   const {p,q}=parse();const v=p[0]||"home";
   let html="",active=v;
   if(v==="home")html=viewHome();
@@ -3778,7 +3801,7 @@ function viewSubject(s,tab,extra){
   const tierSw=s.tiers?`<div class="seg" role="group" aria-label="Tier"><button data-tier="core" class="${isCore(s)?"on":""}">Core</button><button data-tier="ext" class="${!isCore(s)?"on":""}">Extended</button></div>`:"";
   let body="";
   if(tab==="t")return viewTopic(s,s.topics.find(t=>t.id===extra));
-  if(tab==="topics")body=`<div class="card" style="padding:6px 18px">${topicsOf(s).map(t=>{const c=S.conf[t.id]||0;return `<div class="topic-row" data-go="#/s/${s.id}/t/${t.id}"><span class="n">${esc(t.n)}</span><div><div style="font-weight:600">${esc(t.t)} ${t.ext?'<span class="pill ext">EXT</span>':""} ${t.n.includes("★")?'<span class="pill star">Paper 2 · 2027</span>':""}</div><div class="faint small">${cardsOf(s,t).length} cards · ${quizOf(s,t).length+cardsOf(s,t).length} quiz Qs · ${CONF_LABELS[c]}</div></div><div class="row" style="gap:10px"><span class="conf c${c}"><i></i><i></i><i></i><i></i></span><span class="faint small" style="width:34px;text-align:right">${topicProgress(s,t)}%</span></div></div>`}).join("")}</div>`;
+  if(tab==="topics")body=`<div class="card" style="padding:6px 18px">${topicsOf(s).map(t=>{const c=S.conf[t.id]||0;return `<div class="topic-row" data-go="#/s/${s.id}/t/${t.id}"><span class="n">${esc(t.n)}</span><div><div style="font-weight:600">${esc(t.t)} ${t.ext?'<span class="pill ext">EXT</span>':""} ${DIA[t.id]?'<span class="pill">Diagram</span>':""} ${t.n.includes("★")?'<span class="pill star">Paper 2 · 2027</span>':""}</div><div class="faint small">${cardsOf(s,t).length} cards · ${quizOf(s,t).length+cardsOf(s,t).length} quiz Qs · ${CONF_LABELS[c]}</div></div><div class="row" style="gap:10px"><span class="conf c${c}"><i></i><i></i><i></i><i></i></span><span class="faint small" style="width:34px;text-align:right">${topicProgress(s,t)}%</span></div></div>`}).join("")}</div>`;
   if(tab==="cards"){const all=allCards(s),due=all.filter(isDue);body=`<div class="grid g3" style="margin-bottom:14px"><div class="card"><div class="label">Due now</div><div class="stat" style="margin:6px 0">${due.length}</div></div><div class="card"><div class="label">Known</div><div class="stat" style="margin:6px 0">${all.filter(known).length}</div></div><div class="card"><div class="label">Total</div><div class="stat" style="margin:6px 0">${all.length}</div></div></div><div class="row"><button class="btn pri" data-go="#/cards?s=${s.id}&mode=due">Study due cards</button><button class="btn" data-go="#/cards?s=${s.id}&mode=all">All cards (shuffled)</button></div><p class="faint small">Rate each card: <b>1</b> didn't know (comes back in this session), <b>2</b> sort of (tomorrow), <b>3</b> knew it (pushed further away each time). Keyboard: space to flip.</p>`}
   if(tab==="quiz")body=`<div class="card"><h2>Quiz</h2><p class="muted">Multiple choice from the hand-written questions plus questions made from your flashcards. Explanations after each answer.</p><div class="row"><button class="btn pri" data-go="#/quiz?s=${s.id}&n=10">10 questions, whole subject</button><button class="btn" data-go="#/quiz?s=${s.id}&n=20">20 questions</button>${weakTopics(s).length?`<button class="btn" data-go="#/quiz?s=${s.id}&weak=1&n=10">Weak spots only</button>`:""}</div><p class="faint small">For one topic, open the topic and press Quiz.</p></div>`;
   if(tab==="exam")body=viewExamList(s);
@@ -3786,6 +3809,7 @@ function viewSubject(s,tab,extra){
   if(tab==="res")body=resTabBody(s);
   if(tab==="formulas")body=`<div class="card">${s.id==="math"?'<p class="faint small" style="margin-top:0"><b>Given</b> = printed on the Core paper. <b>Learn</b> = you must know it.</p>':""}${s.formulas.filter(f=>!(isCore(s)&&f[2]==="EXT")).map(f=>`<div class="formula"><span>${esc(f[0])}</span><code>${esc(f[1])}</code><span>${f[2]?`<span class="pill ${f[2]==="EXT"?"ext":""}">${esc(f[2])}</span>`:""}</span></div>`).join("")}<div class="row" style="margin-top:14px"><button class="btn sm" id="fCards">Turn into flashcards</button></div></div>`;
   if(tab==="papers")body=`<div class="card">${s.papers.map(p=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${esc(p[0])}</b><div class="muted small">${esc(p[1])}</div></div>`).join("")}<h3 style="margin-top:18px">Exam tips</h3><ul class="notes">${s.tips.map(t=>`<li>${md(t)}</li>`).join("")}</ul></div>`;
+  if(s.id==="math"&&!isCore(s))body=`<div class="card small" style="margin-bottom:14px"><b>These notes only cover Core.</b> <span class="muted">Your Extended exam dates are right, but topics only Extended students need (such as the sine and cosine rules) aren't in here yet.</span></div>`+body;
   return topBar(`<span class="dot" style="background:${s.color};display:inline-block;width:12px;height:12px;margin-right:10px;vertical-align:middle"></span>${esc(s.name)} <span class="faint" style="font-size:16px;font-family:var(--font);font-weight:400">${esc(s.code)}</span>`,tierSw+`<button class="btn sm" data-go="#/session/${s.id}">Start 60-min session</button>`)+`<div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${tab===k?"on":""}" data-go="#/s/${s.id}/${k}">${l}</button>`).join("")}</div>`+body;
 }
 function viewTopic(s,t,inSession){
@@ -3798,6 +3822,7 @@ function viewTopic(s,t,inSession){
    ${checks.length?`<div class="card"><div class="label">Syllabus checklist</div>${checks.map((x,i)=>{const e=x.startsWith("EXT:");return `<label class="check"><input type="checkbox" data-chk="${i}" ${tick[i]?"checked":""}><span class="small">${e?'<span class="pill ext">EXT</span> ':""}${esc(e?x.slice(4).trim():x)}</span></label>`}).join("")}</div>`:""}
    ${inSession?"":`<div class="card"><div class="label">Practise</div><div class="row" style="margin-top:10px"><button class="btn sm pri" data-go="#/cards?s=${s.id}&t=${t.id}&mode=all">Flashcards (${cardsOf(s,t).length})</button><button class="btn sm" data-go="#/quiz?s=${s.id}&t=${t.id}&n=8">Quiz</button></div></div>`}
   </div></div>
+  ${diaCard(t)}
   <div style="margin-top:14px">${blurtCard(s,t)}</div>
   ${(t.exam||[]).length?`<h2 style="margin:22px 0 10px">Exam-style question${t.exam.length>1?"s":""}</h2>${t.exam.map((e,i)=>examQ(s,t,e,i)).join("")}`:""}`;
   if(inSession)return `<h2>${esc(t.t)}</h2><p class="faint small" style="margin-top:0">${esc(t.n)} · read the notes, tick what you can do, then answer the exam question without looking.</p>`+inner;
@@ -3842,13 +3867,19 @@ function flashRate(r){const c=FC.list[FC.i];rateCard(c,r);FC.stats[r-1]++;if(r==
 
 /* ---------- QUIZ ---------- */
 let QZ=null;
+/* pick wrong answers that look like the right one (a date next to dates, a definition next to definitions) */
+function answerKind(a){if(/^(c\.\s*)?((early|late|mid)[ -])?((January|February|March|April|May|June|July|August|September|October|November|December)\s)?(\d+\s)?(1[89]|20)\d\d\b/i.test(a))return "date";if(/[=∝]/.test(a))return "formula";if(/^[×−-]?[\d.,£$]+/.test(a))return "number";if(/^(el|la|los|las|der|die|das)\s/.test(a))return "noun";return a.split(/\s+/).length<=3?"short":"text"}
+function wrongAnswers(c,pool){const k=answerKind(c.a),w=c.q.toLowerCase().split(/\s+/)[0],n=c.a.length;const vars=s=>[...new Set(s.replace(/\b[a-z]{2,}\b/gi,"").match(/\p{L}/gu)||[])].sort().join("");const plain=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();const used=[plain(c.a)];const out=[];
+  const rank=pool.filter(o=>o.id!==c.id&&o.q!==c.q).map(o=>({a:o.a,p:(answerKind(o.a)===k?4:0)+(o.q.toLowerCase().split(/\s+/)[0]===w?2:0)+(o.t===c.t?1.5:0)-4*Math.abs(o.a.length-n)/Math.max(o.a.length,n)+Math.random()*1.5})).sort((a,b)=>b.p-a.p);
+  for(const o of rank){const p=plain(o.a);if(!p||used.some(u=>u===p||u.includes(p)||p.includes(u)))continue;if(k==="formula"&&vars(c.a)&&vars(o.a)===vars(c.a))continue;/* a rearranged formula would also be right */used.push(p);out.push(o.a);if(out.length===3)break}
+  return out}
 function buildQuiz(q){
   if(q.mist){let L=(S.mist||[]).slice();if(q.s)L=L.filter(m=>m.s===q.s);return shuffle(L).slice(0,+(q.n||10)).map(x=>{const order=shuffle(x.opts.map((o,i)=>i));return Object.assign({},x,{opts:order.map(i=>x.opts[i]),ans:order.indexOf(x.ans)})})}
   const s=subj(q.s);let ts=topicsOf(s);
   if(q.t)ts=ts.filter(t=>t.id===q.t);if(q.weak){const w=weakTopics(s);if(w.length)ts=w}
   const hand=ts.flatMap(t=>quizOf(s,t));
   const pool=allCards(s).filter(c=>c.a.length<110);
-  const auto=ts.flatMap(t=>cardsOf(s,t)).filter(c=>c.a.length<110).map(c=>{const others=[...new Set([...shuffle(pool.filter(o=>o.t===c.t&&o.a!==c.a)),...shuffle(pool.filter(o=>o.t!==c.t&&o.a!==c.a))].map(o=>o.a))].slice(0,3);if(others.length<3)return null;return {q:c.q,opts:[c.a,...others],ans:0,ex:"Answer: "+c.a,t:c.t,s:c.s}}).filter(Boolean);
+  const auto=ts.flatMap(t=>cardsOf(s,t)).filter(c=>c.a.length<110).map(c=>{const others=wrongAnswers(c,pool);if(others.length<3)return null;return {q:c.q,opts:[c.a,...others],ans:0,ex:"Answer: "+c.a,t:c.t,s:c.s}}).filter(Boolean);
   const n=+(q.n||10);const picks=shuffle(hand).slice(0,Math.ceil(n/2));const rest=shuffle(auto).slice(0,n-picks.length);
   return shuffle(picks.concat(rest)).slice(0,n).map(x=>{const order=shuffle(x.opts.map((o,i)=>i));return Object.assign({},x,{opts:order.map(i=>x.opts[i]),ans:order.indexOf(x.ans)})});
 }
@@ -3873,7 +3904,9 @@ function quizPick(i){if(QZ.picked!=null)return;const x=QZ.list[QZ.i];QZ.picked=i
 const STEPS=[["Flashcards",15],["Learn one topic",25],["Quiz",20]];
 function viewSession(code){
   const ids=(code||"").split("+").filter(subj);if(!ids.length)return topBar("Session")+`<div class="card empty">Pick a subject first.</div>`;
+  if(!SESSION){const k=kept("session");if(k&&k.code===code&&Date.now()-k.start<3*3600000)SESSION=k}
   if(!SESSION||SESSION.code!==code){const parts=ids.map(id=>{const s=subj(id);return {id,topic:pickTopicForSession(s).id}});SESSION={code,ids,parts,step:0,start:Date.now(),stepStart:Date.now(),paused:0}}
+  keep("session",SESSION);
   const names=planName(code);
   return topBar(esc(names)+' <span class="faint" style="font-size:16px;font-family:var(--font)">· 60-min session</span>')+`
   <div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><div class="label">Time left in this step</div><div class="timer" id="timer">--:--</div></div><div style="text-align:right"><div class="label">Whole session</div><div id="timerAll" class="stat" style="font-size:22px">--:--</div></div></div>
@@ -3892,7 +3925,7 @@ function sessionStepMount(){
 }
 function nextStep(){if(SESSION.step<2){SESSION.step++;SESSION.stepStart=Date.now();render()}else finishSession()}
 function finishSession(){const t=todayStr();const exact=S.plan.find(d=>d.date===t&&d.subj===SESSION.code);const entry=exact||S.plan.find(d=>d.subj===SESSION.code&&!d.done);if(entry)entry.done=true;
-  markStudied();S.log.push({d:t,code:SESSION.code,mins:Math.round((Date.now()-SESSION.start)/60000)});save();const c=SESSION.code;SESSION=null;
+  markStudied();S.log.push({d:t,code:SESSION.code,mins:Math.round((Date.now()-SESSION.start)/60000)});save();const c=SESSION.code;SESSION=null;keep("session");
   $("#main").innerHTML=topBar("Session done")+`<div class="card empty"><h2>Done ✓</h2><p>${esc(planName(c))} is ticked off. Cards you missed will come back when they're due.</p><div class="row" style="justify-content:center"><button class="btn pri" data-go="#/home">Back to Today</button><button class="btn" data-go="#/plan">See plan</button></div></div>`;renderNav("")}
 let TIMER=null;
 function tickTimer(){if(!SESSION||!$("#timer"))return;const lim=STEPS[SESSION.step][1]*60000;const left=lim-(Date.now()-SESSION.stepStart);const all=60*60000-(Date.now()-SESSION.start);const f=ms=>{const neg=ms<0;ms=Math.abs(ms);return (neg?"+":"")+String(Math.floor(ms/60000)).padStart(2,"0")+":"+String(Math.floor(ms%60000/1000)).padStart(2,"0")};$("#timer").textContent=f(left);$("#timer").style.color=left<0?"var(--bad)":"";$("#timerAll").textContent=f(all)}
@@ -3902,7 +3935,7 @@ function viewWeak(){const rows=SUBS().flatMap(s=>weakTopics(s).map(t=>({s,t})));
 function viewDecks(){return topBar("My decks")+`<p class="muted" style="margin-top:0">Add cards for anything else (vocab, dates, quotes). One card per line: <code>question | answer</code>.</p>${S.decks.map((d,i)=>`<div class="card" style="margin-bottom:12px"><div class="row"><input type="text" value="${esc(d.name)}" data-dname="${i}" style="flex:1"><button class="btn sm pri" data-go="#/cards?s=my&d=${i}&mode=all">Study (${deckCards().filter(c=>c.t==="deck"+i).length})</button><button class="btn sm" data-ddel="${i}">Delete</button></div><textarea data-dtext="${i}" style="margin-top:10px" placeholder="Photosynthesis word equation | carbon dioxide + water → glucose + oxygen">${esc(d.text)}</textarea></div>`).join("")}<button class="btn" id="addDeck">+ New deck</button>`}
 function viewSettings(){return topBar("Settings")+`<div class="grid g2">
  ${HOSTED?`<div class="card"><h3>Your subjects & plan</h3><p class="faint small" style="margin-top:0">${SUBS().map(s=>esc(s.name)).join(", ")}</p><button class="btn sm pri" data-go="#/setup">Change subjects & plan</button></div>`:""}<div class="card"><h3>Appearance</h3><div class="seg" style="margin-top:8px">${["auto","light","dark"].map(t=>`<button data-theme-set="${t}" class="${S.theme===t?"on":""}">${t[0].toUpperCase()+t.slice(1)}</button>`).join("")}</div></div>
- <div class="card"><h3>First exam date</h3><p class="faint small" style="margin-top:0">Provisional. Cambridge releases the June 2027 timetable in late October.</p><input type="date" id="examDate" value="${S.examDate}"></div>
+ <div class="card"><h3>First exam date</h3><p class="faint small" style="margin-top:0">Only used if none of your subjects has a date in the Exam countdown.</p><input type="date" id="examDate" value="${S.examDate}"></div>
  <div class="card"><h3>Tiers</h3>${SUBS().filter(s=>s.tiers).map(s=>`<div class="row" style="justify-content:space-between;margin:8px 0"><span>${esc(s.name)}</span><div class="seg"><button data-tier2="${s.id}:core" class="${isCore(s)?"on":""}">Core</button><button data-tier2="${s.id}:ext" class="${!isCore(s)?"on":""}">Extended</button></div></div>`).join("")}<p class="faint small">Biology and Physics stay on Extended until you know your tier.</p></div>
  <div class="card"><h3>Your progress</h3><p class="faint small" style="margin-top:0">Saved in this browser. Export to move it to another device.</p><div class="row"><button class="btn sm" id="exp">${HOSTED?"Copy progress":"Export"}</button><label class="btn sm">Import file<input type="file" id="imp" accept=".json,.txt" hidden></label><button class="btn sm" id="resetPlan">Reset plan ticks</button><button class="btn sm" id="resetAll" style="color:var(--bad)">Reset everything</button></div><div id="expBox"></div><details style="margin-top:12px"><summary class="small" style="cursor:pointer">Paste progress to import</summary><textarea id="impText" style="margin-top:8px;min-height:80px" placeholder="Paste copied progress here"></textarea><button class="btn sm" id="impPaste" style="margin-top:8px">Import</button></details></div>
  </div>`}
@@ -3937,7 +3970,7 @@ function saveSetup(){
   const old=S.plan;
   S.name=$("#suName").value.trim().slice(0,30);S.subjects=ids;S.time=$("#suTime").value||START_TIME_DEFAULT;if($("#suExam").value)S.examDate=$("#suExam").value;
   S.plan=Array.from({length:days},(_,i)=>{const x=new Date(base.getTime()+i*DAY);const d=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");const o=old.find(p=>p.date===d&&p.subj===ids[i%ids.length]);return {date:d,subj:ids[i%ids.length],done:o?o.done:false}});
-  S.setup=true;save();STACK.length=0;go("#/home");toast("Plan ready");
+  S.setup=true;save();go("#/home");toast("Plan ready");
 }
 /* ---------- events ---------- */
 function bindTopic(root){
@@ -3948,20 +3981,22 @@ function currentTopicId(el){const g=el.closest("[data-topic]");return g?g.datase
 function afterRender(v,p,q){
   if(v==="cards"||v==="review"){FC.host=$("#fcHost");FC.onDone=null;drawFlash()}
   if(v==="quiz"){mountQuiz($("#qzHost"),buildQuiz(q),null,q.mist)}
-  if(v==="mock"){if(!MK||MK.s!==p[1])startMock(p[1],20);drawMock();clearInterval(MKT);MKT=setInterval(tickMock,500)}else clearInterval(MKT);
+  if(v==="mock"){if(!MK){const k=kept("mock");if(k&&k.s===p[1])MK=k}if(!MK||MK.s!==p[1])startMock(p[1],20);drawMock();clearInterval(MKT);MKT=setInterval(tickMock,500)}else clearInterval(MKT);
   const ei=$("#examIcs");if(ei)ei.onclick=()=>download("IGCSE-exams-2027.ics",examsICS(),"text/calendar");
   if(v==="session"&&SESSION){sessionStepMount();clearInterval(TIMER);TIMER=setInterval(tickTimer,500);tickTimer()}else clearInterval(TIMER);
   if(v==="s"&&p[2]==="t")bindTopic($("#main"));
+  document.querySelectorAll("#main [data-go]:not(button):not(a)").forEach(x=>{x.tabIndex=0;x.setAttribute("role","link")});
   const ic=$("#icsBtn");if(ic)ic.onclick=()=>download("IGCSE-revision-plan.ics",makeICS(),"text/calendar");
   const fc=$("#fCards");if(fc)fc.onclick=()=>go(`#/cards?s=${p[1]}&formula=1&mode=all`);
 }
 document.addEventListener("click",e=>{
-  const g=e.target.closest("[data-go]");if(g&&!e.target.closest("select,input,textarea,label")){e.preventDefault();const h=g.dataset.go;if(h.startsWith("#/session")&&SESSION&&SESSION.code!==h.split("/")[2])SESSION=null;go(h);return}
+  const g=e.target.closest("[data-go]");if(g&&!e.target.closest("select,input,textarea,label")){e.preventDefault();const h=g.dataset.go;if(h.startsWith("#/session")&&SESSION&&SESSION.code!==h.split("/")[2]){SESSION=null;keep("session")}go(h);return}
   const t=e.target;
   if(t.id==="menuBtn"||t.closest("#tbSubj")){$("#nav").classList.toggle("open");return}
   if(t.id==="navScrim"){$("#nav").classList.remove("open");return}
   if(t.closest("#fcCard")){FC.flip=!FC.flip;drawFlash();return}
   const r=t.closest("[data-rate]");if(r){flashRate(+r.dataset.rate);return}
+  const dg=t.closest("[data-dia]");if(dg){diaClick(dg.dataset.dia);return}
   if(t.id==="fcNext"){FC.onDone&&FC.onDone();return}
   const o=t.closest("[data-opt]");if(o){quizPick(+o.dataset.opt);return}
   if(t.id==="qzGo"){QZ.i++;QZ.picked=null;drawQuiz();return}
@@ -3973,9 +4008,9 @@ document.addEventListener("click",e=>{
   if(t.dataset.reveal){const k=t.dataset.reveal;const m=document.querySelector(`[data-ms="${k}"]`);m.style.display=m.style.display==="none"?"block":"none";return}
   if(t.dataset.score){const [k,m]=t.dataset.score.split(":");const st=S.exam[k]||{};st.score=+m;S.exam[k]=st;markStudied();save();t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("pri",b===t));toast("Marked "+m);return}
   if(t.id==="skipStep"){nextStep();return}
-  if(t.id==="quitSess"){SESSION=null;go("#/home");return}
+  if(t.id==="quitSess"){SESSION=null;keep("session");go("#/home");return}
   if(t.id==="toQuiz"){nextStep();return}
-  if(t.id==="otherTopic"){SESSION.parts.forEach(pp=>{const s=subj(pp.id);const ts=topicsOf(s);const i=ts.findIndex(x=>x.id===pp.topic);pp.topic=ts[(i+1)%ts.length].id});sessionStepMount();return}
+  if(t.id==="otherTopic"){SESSION.parts.forEach(pp=>{const s=subj(pp.id);const ts=topicsOf(s);const i=ts.findIndex(x=>x.id===pp.topic);pp.topic=ts[(i+1)%ts.length].id});keep("session",SESSION);sessionStepMount();return}
   if(t.id==="addDeck"){S.decks.push({name:"New deck",text:""});save();render();return}
   if(t.dataset.ddel!=null){if(confirmInline(t)){S.decks.splice(+t.dataset.ddel,1);save();render()}return}
   if(t.id==="suSave"){saveSetup();return}
@@ -3994,7 +4029,7 @@ document.addEventListener("click",e=>{
   if(t.id==="impPaste"){const v=$("#impText").value.trim();try{Object.assign(S,JSON.parse(v));save();toast("Imported");render()}catch(_){toast("That text isn't valid progress data")}return}
   if(t.id==="restartPlan"){const base=new Date(todayStr()+"T12:00:00");S.plan.forEach((d,i)=>{const x=new Date(base.getTime()+i*DAY);d.date=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");d.done=false});save();toast("Plan starts today");render();return}
   if(t.id==="resetPlan"){S.plan.forEach(d=>d.done=false);save();toast("Plan ticks cleared");return}
-  if(t.id==="resetAll"){if(confirmInline(t)){try{localStorage.removeItem(KEY)}catch(_){}ROUTE="#/home";location.reload()}return}
+  if(t.id==="resetAll"){if(confirmInline(t)){try{localStorage.removeItem(KEY)}catch(_){}keep("session");keep("mock");setUrl("#/home");location.reload()}return}
 });
 function confirmInline(b){if(b.dataset.armed){return true}b.dataset.armed=1;const old=b.textContent;b.textContent="Click again to confirm";setTimeout(()=>{delete b.dataset.armed;b.textContent=old},2500);return false}
 document.addEventListener("change",e=>{const t=e.target;
@@ -4013,6 +4048,7 @@ document.addEventListener("keydown",e=>{
   const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if(e.key==="Enter"&&document.activeElement.id==="search"){go("#/search?q="+encodeURIComponent(document.activeElement.value));return}
   if(typing)return;
+  if(e.key==="Enter"&&document.activeElement.matches("[data-go]:not(button):not(a)")){e.preventDefault();document.activeElement.click();return}
   if(e.key==="/"){e.preventDefault();const s=$("#search");s&&s.focus();return}
   if($("#fcCard")){if(e.key===" "){e.preventDefault();FC.flip=!FC.flip;drawFlash()}else if(FC.flip&&["1","2","3"].includes(e.key))flashRate(+e.key);return}
   if(MK&&!MK.done&&$("#mkHost")){const i="abcd1234".indexOf(e.key.toLowerCase());if(i>=0){MK.pick[MK.i]=i%4;drawMock()}else if(e.key==="ArrowRight"&&MK.i<MK.list.length-1){MK.i++;drawMock()}else if(e.key==="ArrowLeft"&&MK.i>0){MK.i--;drawMock()}return}
@@ -4039,6 +4075,8 @@ const EXAMS=[
  ["bio","0610/31","Paper 3 (Core)","2027-04-26","PM","1h 15m","core"],
  ["bio","0610/41","Paper 4 (Extended)","2027-04-26","PM","1h 15m","ext"],
  ["math","0580/12","Paper 1 (Core, non-calculator)","2027-04-28","AM","1h 30m","core"],
+ ["math","0580/22","Paper 2 (Extended, non-calculator)","2027-04-28","AM","2h","ext"],
+ ["math","0580/42","Paper 4 (Extended, calculator)","2027-05-05","AM","2h","ext"],
  ["eng","0500/11","Paper 1 Reading","2027-04-29","PM","2h",""],
  ["eng","0500/21","Paper 2 Writing","2027-05-04","PM","2h",""],
  ["math","0580/32","Paper 3 (Core, calculator)","2027-05-05","AM","1h 30m","core"],
@@ -4069,13 +4107,14 @@ function firstExamOf(sid){const l=myExams().filter(e=>e.s===sid).sort((a,b)=>a.d
 function viewExams(){
   const t=todayStr();const list=myExams().sort((a,b)=>a.date.localeCompare(b.date)||a.ses.localeCompare(b.ses));const nx=nextExam();
   const wins=WINDOWS.filter(w=>SUBS().some(s=>s.id===w[0]));
-  return topBar("Exam countdown")+`<p class="muted" style="margin-top:0;max-width:70ch">Cambridge June 2027 final timetable, administrative zone 3 (the zone Germany is normally in). Your school's own timetable is what counts, so check it with your exams officer. Biology and Physics papers follow the tier you picked.</p>
+  return topBar("Exam countdown")+`<p class="muted" style="margin-top:0;max-width:70ch">Cambridge June 2027 final timetable, administrative zone 3 (the zone Germany is normally in). Your school's own timetable is what counts, so check it with your exams officer. Biology, Maths and Physics papers follow the tier you picked.</p>
   ${nx?`<div class="card today" style="margin-bottom:14px"><span class="stripe" style="background:${subj(nx.s).color}"></span><div class="label">Next exam</div><div class="big">${esc(subj(nx.s).name)} · ${esc(nx.name)}</div><div class="row" style="gap:24px;margin-top:8px"><div><div class="stat">${daysTo(nx.date)}</div><div class="faint small">days to go</div></div><div><div class="stat" style="font-size:22px">${fmtDate(nx.date,{weekday:"short",day:"numeric",month:"short"})}</div><div class="faint small">${nx.ses==="AM"?"Morning":"Afternoon"} · ${esc(nx.dur)} · ${esc(nx.code)}</div></div></div></div>`:""}
   ${wins.length?`<div class="card" style="margin-bottom:14px"><div class="label">Speaking windows (your school picks the day)</div>${wins.map(w=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(subj(w[0]).name)} · ${esc(w[1])}</span><span class="faint small">${fmtDate(w[2],{day:"numeric",month:"short"})} – ${fmtDate(w[3],{day:"numeric",month:"short"})}</span></div>`).join("")}</div>`:""}
   <div class="card" style="padding:6px 18px">${list.map(e=>{const s=subj(e.s);const d=daysTo(e.date);return `<div class="topic-row ${e.date<t?"past":""}" data-go="#/s/${s.id}"><span class="dot" style="background:${s.color};margin-left:10px"></span><div><div style="font-weight:600">${esc(s.name)} · ${esc(e.name)}</div><div class="faint small">${fmtDate(e.date,{weekday:"long",day:"numeric",month:"long"})} · ${e.ses==="AM"?"morning":"afternoon"} · ${esc(e.dur)} · ${esc(e.code)}</div></div><span class="pill">${e.date<t?"done":d+" d"}</span></div>`}).join("")}</div>
   <div class="row" style="margin-top:14px"><button class="btn" id="examIcs">Add all exams to my calendar (.ics)</button><button class="btn" data-go="#/plan">Build a plan up to the exams</button></div>`;
 }
-function examsICS(){const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";const ev=myExams().map((e,i)=>{const ds=e.date.replace(/-/g,"");const st=e.ses==="AM"?"090000":"133000";return ["BEGIN:VEVENT","UID:igcse-exam-"+ds+"-"+i+"@revision","DTSTAMP:"+stamp,"DTSTART;TZID=Europe/Berlin:"+ds+"T"+st,"DURATION:PT2H","SUMMARY:EXAM "+subj(e.s).name+" "+e.code+" ("+e.ses+")","DESCRIPTION:"+e.name+" – "+e.dur+". Check the exact start time with your school.","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Exam tomorrow","END:VALARM","END:VEVENT"].join("\r\n")}).join("\r\n");
+function icsDur(d){const m=d.match(/(?:(\d+)h)?\s*(?:(\d+)m)?/);return "PT"+(m[1]?m[1]+"H":"")+(m[2]?m[2]+"M":"")||"PT2H"}
+function examsICS(){const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";const ev=myExams().map((e,i)=>{const ds=e.date.replace(/-/g,"");const st=e.ses==="AM"?"090000":"133000";return ["BEGIN:VEVENT","UID:igcse-exam-"+ds+"-"+i+"@revision","DTSTAMP:"+stamp,"DTSTART;TZID=Europe/Berlin:"+ds+"T"+st,"DURATION:"+icsDur(e.dur),"SUMMARY:EXAM "+subj(e.s).name+" "+e.code+" ("+e.ses+")","DESCRIPTION:"+e.name+" – "+e.dur+". Check the exact start time with your school.","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Exam tomorrow","END:VALARM","END:VEVENT"].join("\r\n")}).join("\r\n");
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//IGCSE Revision//EN","BEGIN:VTIMEZONE","TZID:Europe/Berlin","BEGIN:DAYLIGHT","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","TZNAME:CEST","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT","BEGIN:STANDARD","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","TZNAME:CET","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD","END:VTIMEZONE",ev,"END:VCALENDAR"].join("\r\n")}
 
 /* ---------- smart plan: weight subjects by how soon their first exam is and how weak they are ---------- */
@@ -4112,7 +4151,7 @@ function viewMock(sid){const s=subj(sid);return topBar(esc(s.name)+' <span class
 function mockTabBody(s){const n=mockPool(s).length;const hist=(S.mocks||[]).filter(m=>m.s===s.id).slice(-8);
   return `<div class="card"><h2 style="margin-top:0">Mock test</h2><p class="muted">Exam conditions: no feedback until the end, a timer at real multiple-choice pace (about 67 seconds a question, like Paper 1/2) and a full review afterwards. Wrong answers go to your Mistakes list.</p><div class="row"><button class="btn pri" data-mock="${s.id}:20" ${n<5?"disabled":""}>20 questions · 23 min</button><button class="btn" data-mock="${s.id}:40" ${n<40?"disabled":""}>40 questions · 45 min</button></div><p class="faint small">${n} hand-written questions available for your tier.</p>
   ${hist.length?`<h3>Your mock scores</h3><div class="mkhist">${hist.map(m=>`<div><i style="height:${Math.max(4,m.p)}%"></i><span>${m.p}%</span><small>${fmtDate(m.d,{day:"numeric",month:"short"})}</small></div>`).join("")}</div>`:""}</div>`}
-function drawMock(){const h=$("#mkHost");if(!h||!MK)return;const L=MK.list;
+function drawMock(){const h=$("#mkHost");if(!h||!MK)return;keep("mock",MK.done?null:MK);const L=MK.list;
   if(!L.length){h.innerHTML=`<div class="card empty">Not enough questions yet.</div>`;return}
   if(MK.done){const sc=L.reduce((a,x,i)=>a+(MK.pick[i]===x.ans?1:0),0);const p=Math.round(sc/L.length*100);
     h.innerHTML=`<div class="card empty"><div class="label">Mock result</div><div class="stat" style="font-size:52px;margin:8px 0">${sc}/${L.length}</div><div class="muted">${p}% · ${Math.round((MK.end-MK.start)/60000)} min</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-mock="${MK.s}:${L.length}">Another mock</button><button class="btn" data-go="#/mistakes">Mistakes list</button><button class="btn" data-go="#/s/${MK.s}">Back to ${esc(subj(MK.s).name)}</button></div></div>
@@ -4136,6 +4175,43 @@ function blurtCompare(sid,tid){const s=subj(sid);const t=s.topics.find(x=>x.id==
   const kw=n=>n.replace(/\*\*/g,"").replace(/\*/g,"").toLowerCase().split(/[^a-z0-9äöüßáéíóúñ²³₂]+/).filter(w=>w.length>4);
   const host=document.querySelector(`[data-blurtres="${tid}"]`);
   host.innerHTML=`<div class="label" style="margin-top:12px">Tick each point you got (the guess is based on matching words)</div>`+notes.map((n,i)=>{const k=kw(n);const hit=k.length&&k.filter(w=>txt.includes(w)).length/k.length>=0.34;return `<label class="check"><input type="checkbox" data-bpt="${tid}:${i}" ${hit?"checked":""}><span class="small">${md(n)}</span></label>`}).join("")+`<div class="row" style="margin-top:8px"><button class="btn sm pri" data-blurtsave="${tid}:${notes.length}">Save score</button></div>`}
+
+/* ---------- label the diagram ---------- */
+/* each part: [name, pin x, pin y, point x, point y]; the pin sits outside the part and a thin line leads to it */
+const DIA={
+ b2:{t:"Plant cell",w:480,h:340,parts:[["Cell wall",24,60,74,60],["Cell membrane",24,150,83,150],["Cytoplasm",24,262,108,262],["Nucleus",150,322,150,258],["Vacuole",270,16,270,130],["Chloroplast",456,100,378,100],["Mitochondrion",456,250,372,262]],
+  svg:`<rect x="70" y="40" width="340" height="256" rx="14" fill="none" stroke="var(--good)" stroke-width="7"/><rect x="81" y="51" width="318" height="234" rx="9" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.8"/>
+  <path d="M186 92Q270 74 336 96Q352 160 332 224Q262 244 214 218Q176 160 186 92Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/>
+  <circle cx="142" cy="232" r="31" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="136" cy="226" r="8" fill="var(--ink3)"/>
+  ${[[366,100,80],[366,178,95],[126,96,100],[122,164,80],[250,264,4]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="24" ry="12" fill="var(--good)" fill-opacity=".45" stroke="var(--good)" stroke-width="1.8"/><path d="M-13 -4H13M-15 1H15M-11 6H11" stroke="var(--good)" stroke-width="1.6"/></g>`).join("")}
+  ${[[362,262,-12],[192,268,8]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="19" ry="9" fill="var(--panel)" stroke="var(--bad)" stroke-width="1.8"/><path d="M-13 0l5 -4 5 8 5 -8 5 8 5 -4" fill="none" stroke="var(--bad)" stroke-width="1.5"/></g>`).join("")}`},
+ b9:{t:"Heart",w:480,h:420,note:"Drawn as if the person is facing you, so the left side of the heart is on your right. Blue: low in oxygen. Red: rich in oxygen.",
+  parts:[["Vena cava",60,52,124,52],["Right atrium",30,172,130,172],["Right ventricle",30,310,150,310],["Pulmonary artery",207,14,207,60],["Aorta",273,14,273,60],["Pulmonary vein",420,52,356,52],["Left atrium",450,172,350,172],["Left ventricle",450,310,320,310],["Septum",240,406,240,330]],
+  svg:`<path d="M84 122Q84 108 98 108H382Q396 108 396 122V300Q388 366 300 386H190Q104 372 84 300Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>
+  <g stroke="var(--ink)" stroke-width="1.6"><path d="M110 40V122H98V212H128V236H100V296Q116 356 194 368H226V40H190V212H180V122H138V40Z" fill="#6d93c4"/><path d="M370 40V122H382V212H352V236H358V292Q344 336 294 346H254V40H290V212H300V122H342V40Z" fill="#cf6a5d"/></g>
+  <path class="ln" d="M128 214L150 232M180 214L158 232M300 214L322 232M352 214L330 232M190 150L205 138M226 150L211 138M254 150L269 138M290 150L275 138"/>
+  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M124 66V96M118 89L124 96L130 89"/><path d="M356 66V96M350 89L356 96L362 89"/><path d="M208 116V84M202 91L208 84L214 91"/><path d="M272 116V84M266 91L272 84L278 91"/></g>`},
+ p42:{t:"Circuit symbols",w:480,h:390,grid:true,parts:["Cell","Battery","Switch","Lamp","Fixed resistor","Variable resistor","Thermistor","Light-dependent resistor (LDR)","Fuse","Ammeter","Voltmeter","Diode"].map((n,i)=>[n,28+(i%3)*160,26+Math.floor(i/3)*96]),
+  svg:(()=>{const box="M-54 0H-24M24 0H54M-24 -10H24V10H-24Z",ring="M-54 0H-18M18 0H54M18 0A18 18 0 1 1 -18 0A18 18 0 1 1 18 0";const letter=l=>`<text text-anchor="middle" dominant-baseline="central" style="font:600 17px var(--font);fill:var(--ink)">${l}</text>`;
+   const sym=["M-54 0H-5M5 0H54M-5 -18V18M5 -9V9","M-54 0H-22M22 0H54M-22 -18V18M-13 -9V9M13 -18V18M22 -9V9M-8 0H-5M-1 0H2M6 0H8","M-54 0H-20M20 0H54M-18 -2L16 -18M-18 0A2 2 0 1 1 -22 0A2 2 0 1 1 -18 0M22 0A2 2 0 1 1 18 0A2 2 0 1 1 22 0",ring+"M-12.7 -12.7L12.7 12.7M12.7 -12.7L-12.7 12.7",box,box+"M-22 20L22 -20M22 -20L12 -18M22 -20L19 -10",box+"M-30 20H-20L20 -20",box+"M-20 -34L-8 -16M-8 -16L-9 -24M-8 -16L-16 -19M0 -34L12 -16M12 -16L11 -24M12 -16L4 -19","M-54 0H54M-24 -10H24V10H-24Z",ring,ring,"M-54 0H54M-12 -14V14L12 0ZM12 -14V14"];
+   return sym.map((d,i)=>`<g transform="translate(${88+(i%3)*160} ${60+Math.floor(i/3)*96})"><path class="ln" d="${d}"/>${i===9?letter("A"):i===10?letter("V"):""}</g>`).join("")})()}
+};
+let DG=null;
+function diaSvg(d,cur,ok){return `<svg viewBox="0 0 ${d.w} ${d.h}" role="img" aria-label="${esc(d.t)}, parts numbered 1 to ${d.parts.length}">${d.svg}${d.parts.map((p,i)=>`<g class="pin ${i===cur?"cur":""} ${ok&&ok.has(i)?"ok":""}">${d.grid?"":`<line class="lead" x1="${p[1]}" y1="${p[2]}" x2="${p[3]}" y2="${p[4]}"/><circle class="tip" cx="${p[3]}" cy="${p[4]}" r="2.6"/>`}<circle cx="${p[1]}" cy="${p[2]}" r="12"/><text x="${p[1]}" y="${p[2]}">${i+1}</text></g>`).join("")}</svg>`}
+function diaCard(t){const d=DIA[t.id];if(!d)return "";if(DG&&DG.id===t.id)DG=null;return `<div class="card" style="margin-top:14px" data-diahost="${t.id}">${diaBody(t.id)}</div>`}
+function diaBody(id){const d=DIA[id];const best=(S.dia||{})[id];const run=DG&&DG.id===id?DG:null;let side;
+  if(!run)side=`<p class="muted" style="margin-top:0">${d.parts.length} parts to name. Anything you miss comes back until you get it.</p><div class="row"><button class="btn sm pri" data-dia="start:${id}">Test me</button><button class="btn sm" data-dia="show:${id}">Show the names</button></div>`;
+  else if(run.show)side=`<ol>${d.parts.map((p,i)=>`<li><b>${i+1}</b>${esc(p[0])}</li>`).join("")}</ol><div class="row" style="margin-top:12px"><button class="btn sm pri" data-dia="start:${id}">Now test me</button></div>`;
+  else if(!run.todo.length)side=`<div class="label">First try</div><div class="stat" style="font-size:40px;margin:8px 0">${run.first}/${d.parts.length}</div><p class="muted">${run.first===d.parts.length?"All of them. Try drawing it from memory on paper next.":"You named every part in the end. Go again until the first try is perfect."}</p><div class="row"><button class="btn sm pri" data-dia="start:${id}">Again</button><button class="btn sm" data-dia="show:${id}">Show the names</button></div>`;
+  else{const c=run.todo[0];side=`<div style="font-family:var(--serif);font-size:20px">What is number ${c+1}?</div>${run.opts.map(o=>`<button class="opt ${run.pick!=null&&o===c?"right":""} ${run.pick===o&&o!==c?"wrong":""}" data-dia="pick:${id}:${o}" ${run.pick!=null?"disabled":""}>${esc(d.parts[o][0])}</button>`).join("")}${run.pick!=null?`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="small muted">${run.pick===c?"Correct.":`It's the ${esc(d.parts[c][0].replace(/^[A-Z](?=[a-z])/,x=>x.toLowerCase()))}.`}</span><button class="btn pri" data-dia="next:${id}">Next →</button></div>`:""}`}
+  return `<div class="row" style="justify-content:space-between"><div class="label">Label the diagram · ${esc(d.t)}</div>${best!=null?`<span class="faint small">Best first try: ${best}/${d.parts.length}</span>`:""}</div><div class="dia"><div>${diaSvg(d,run&&!run.show&&run.todo.length?run.todo[0]:-1,run&&run.done)}${d.note?`<p class="faint small" style="margin:8px 0 0">${esc(d.note)}</p>`:""}</div><div>${side}</div></div>`}
+function diaClick(cmd){const [a,id,x]=cmd.split(":");const n=DIA[id].parts.length;
+  const ask=()=>{const c=DG.todo[0];DG.pick=null;DG.opts=shuffle([c,...shuffle([...Array(n).keys()].filter(i=>i!==c)).slice(0,3)])};
+  if(a==="start"){DG={id,todo:shuffle([...Array(n).keys()]),first:0,missed:new Set,done:new Set};ask()}
+  if(a==="show")DG={id,show:true};
+  if(a==="pick"){if(DG.pick!=null)return;DG.pick=+x;const c=DG.todo[0];if(DG.pick===c){DG.done.add(c);if(!DG.missed.has(c))DG.first++}else DG.missed.add(c)}
+  if(a==="next"){const c=DG.todo.shift();if(DG.pick!==c)DG.todo.push(c);if(DG.todo.length)ask();else{S.dia=S.dia||{};S.dia[id]=Math.max(S.dia[id]||0,DG.first);markStudied();save()}}
+  document.querySelector(`[data-diahost="${id}"]`).innerHTML=diaBody(id)}
 
 /* ---------- resources ---------- */
 const RES={
